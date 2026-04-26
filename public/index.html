@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderSync | Travel Planning & Itineraries</title>
+    <meta name="description" content="A dynamic travel planning and group itinerary platform for friends and families.">
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Use FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <div class="logo">
+                <i class="fa-solid fa-plane-departure"></i> WanderSync
+            </div>
+            <div class="nav-links" id="navLinks">
+                <!-- Injected via JS based on auth state -->
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="app">
+        <!-- Auth View -->
+        <section id="authView" class="auth-wrapper">
+            <div class="card auth-card">
+                <h2 class="text-center mb-2" id="authTitle">Welcome Back</h2>
+                <form id="authForm">
+                    <div class="form-group hidden" id="nameGroup">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" id="authBtn">Login</button>
+                </form>
+                <div class="text-center mt-2">
+                    <a href="#" id="toggleAuth">Don't have an account? Register</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboardView" class="hidden">
+            <div class="dashboard-header">
+                <h2>My Itineraries</h2>
+                <button class="btn btn-primary" id="openCreateModalBtn"><i class="fa-solid fa-plus"></i> Create Plan</button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters card">
+                <div class="form-group">
+                    <label>Destination</label>
+                    <input type="text" id="filterDestination" class="form-control" list="destinationsList" placeholder="Select or type destination...">
+                </div>
+                <div class="form-group">
+                    <label>Date From</label>
+                    <input type="date" id="filterDateFrom" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Activities</label>
+                    <input type="text" id="filterActivity" class="form-control" placeholder="Hiking, Museum...">
+                </div>
+                <div style="display: flex; align-items: flex-end; padding-bottom: 20px;">
+                    <button class="btn btn-secondary" id="applyFiltersBtn" style="width: 100%;">Filter</button>
+                </div>
+            </div>
+
+            <div class="itinerary-grid" id="itinerariesList">
+                <!-- Itineraries injected here -->
+            </div>
+        </section>
+
+        <!-- Admin View -->
+        <section id="adminView" class="hidden">
+            <div class="dashboard-header">
+                <h2>User Management</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersList">
+                        <!-- Users injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Create Itinerary Modal -->
+        <div id="createModal" class="modal">
+            <div class="card modal-content">
+                <span class="close-modal" id="closeCreateModal">&times;</span>
+                <h3 class="mb-2">Create Itinerary</h3>
+                <form id="createForm">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="createTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <input type="text" id="createDestination" class="form-control" list="destinationsList" required placeholder="Select or type destination...">
+                    </div>
+                    <div style="display: flex; gap: 15px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>Start Date</label>
+                            <input type="date" id="createStartDate" class="form-control" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>End Date</label>
+                            <input type="date" id="createEndDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Activities (comma separated)</label>
+                        <input type="text" id="createActivities" class="form-control" placeholder="Sightseeing, Dinner">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Save Itinerary</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pending Status Message -->
+        <section id="pendingView" class="hidden auth-wrapper">
+            <div class="card text-center" style="max-width: 500px;">
+                <i class="fa-solid fa-hourglass-half" style="font-size: 3rem; color: var(--secondary); margin-bottom: 20px;"></i>
+                <h2>Account Pending Approval</h2>
+                <p class="mt-1">Your account has been registered successfully. An administrator needs to validate your account before you can access the platform.</p>
+                <button class="btn btn-secondary mt-2" onclick="logout()">Logout</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/destinations.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
